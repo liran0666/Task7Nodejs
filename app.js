@@ -8,22 +8,26 @@ const server = http.createServer(function (req, res) {
   let pathNameFull = req.url;
   pathNameObj = url.parse(pathNameFull, true);
   pathName = pathNameObj.pathname;
+  //home page
   if (pathName === '/') {
     const htmlPath = path.join(__dirname, 'templates', 'page.html');
     const fileStream = fs.createReadStream(htmlPath, 'UTF-8');
     res.writeHead(200, { 'Content-Type': 'text/html' });
     fileStream.pipe(res);
-  } else if (pathName === '/about') {
+  } //about us
+  else if (pathName === '/about') {
     const htmlPath = path.join(__dirname, 'templates', 'about.html');
     const fileStream = fs.createReadStream(htmlPath, 'UTF-8');
     res.writeHead(200, { 'Content-Type': 'text/html' });
     fileStream.pipe(res);
-  } else if (pathName === '/contact') {
+  } //contact us
+  else if (pathName === '/contact') {
     const htmlPath = path.join(__dirname, 'templates', 'contact.html');
     const fileStream = fs.createReadStream(htmlPath, 'UTF-8');
     res.writeHead(200, { 'Content-Type': 'text/html' });
     fileStream.pipe(res);
-  } else if (req.url.match('[.]html$')) {
+  } //checks the type of format of the request
+  else if (req.url.match('[.]html$')) {
     const htmlPath = path.join(__dirname, 'templates', req.url);
     const fileStream = fs.createReadStream(htmlPath, 'UTF-8');
     res.writeHead(200, { 'Content-Type': 'text/html' });
@@ -38,7 +42,9 @@ const server = http.createServer(function (req, res) {
     const fileStream = fs.createReadStream(imgPath);
     res.writeHead(200, { 'Content-Type': 'image/jpg' });
     fileStream.pipe(res);
-  } else {
+  }
+  //404
+  else {
     res.writeHead(404, { 'Content-Type': 'text/html' });
     res.end('<h1>Page not found</h1>');
   }
